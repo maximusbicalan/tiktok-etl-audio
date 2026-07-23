@@ -1,2 +1,5 @@
 playwright
 pytest-playwright
+python-dotenv
+pandas
+ffmpeg-python
