@@ -17,8 +17,8 @@ async def get_tiktok_collection_links(collection_url):
     video_links = set()
     
     async with async_playwright() as p:
-        # Launch browser in headless mode (set headless=False if you want to watch it work)
-        browser = await p.chromium.launch(headless=False)
+        # Launch browser in headless mode (set headless=False if shows web browser)
+        browser = await p.chromium.launch(headless=True)
         
         # Use a realistic User-Agent to prevent immediate blocking
         context = await browser.new_context(
@@ -64,12 +64,14 @@ async def get_tiktok_collection_links(collection_url):
 
 links = asyncio.run(get_tiktok_collection_links(tiktok_collection_url))
 
+#UPLOAD TO S3 or save locally
 with open(output_filename, mode="w", newline="", encoding="utf-8") as file:
     writer = csv.writer(file)
     
     # Write column headers
-    writer.writerow(["Index", "Video URL"])
+    writer.writerow(["Index", "Video_URL"])
     
     # Populate data rows
     for idx, url in enumerate(links, 1):
         writer.writerow([idx, url])
+
